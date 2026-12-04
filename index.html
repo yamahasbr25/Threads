@@ -4,12 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopee Affiliate to Threads Template Generator</title>
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
+            --primary-color: #000000;
             --shopee-color: #ee4d2d;
             --bg-color: #f8f9fa;
         }
@@ -48,7 +47,7 @@
             box-shadow: 0 8px 20px rgba(0,0,0,0.1);
         }
         .category-header {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -60,7 +59,7 @@
             margin-bottom: 12px;
         }
         .content-text {
-            font-size: 0.95rem;
+            font-size: 1rem;
             line-height: 1.5;
             color: #222;
             word-break: break-word;
@@ -85,10 +84,10 @@
 <body>
 
     <!-- Header / Navbar -->
-    <nav class="navbar navbar-expand-lg sticky-top py-3">
+    <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <i class="fa-brands fa-threads fs-4"></i> 
+                <i class="fa-brands me-1 text-danger"></i> 
                 <span>Shopee Affiliate <i class="fa-solid fa-arrow-right fs-6 text-muted"></i> Threads</span>
             </a>
             <span class="badge badge-threads px-3 py-2 rounded-pill fs-7">Auto Copy Ready</span>
@@ -100,13 +99,15 @@
         <!-- Hero Section -->
         <div class="text-center my-4">
             <h1 class="fw-bold fs-3">Kumpulan Konten Threads Affiliate</h1>
-            <p class="text-muted">Klik tombol <strong>Copy Text</strong> pada masing-masing kartu untuk menyalin teks beserta link Shopee ke clipboard Anda.</p>
+            <p class="text-muted">Klik tombol <strong>Copy Text</strong> untuk langsung menyalin teks dan link affiliate ke clipboard Anda.</p>
         </div>
 
-        <!-- Search Bar -->
+        <!-- Search & Filter Bar -->
         <div class="row justify-content-center mb-4">
             <div class="col-md-6">
-                <input type="text" id="searchInput" class="form-control search-box py-2" placeholder="🔍 Cari kategori atau kata kunci (contoh: rontok, jerawat)...">
+                <div class="input-group">
+                    <input type="text" id="searchInput" class="form-control search-box" placeholder="Cari kategori atau kata kunci...">
+                </div>
             </div>
         </div>
 
@@ -114,11 +115,13 @@
         <div class="row g-4" id="contentGrid">
 
             <!-- Card 1 -->
-            <div class="col-md-6 col-lg-4 item-card" data-category="rambut rontok" data-text="rambut rontok sama kaya ak dulu">
+            <div class="col-md-6 col-lg-4 item-card" data-category="rambut rontok" data-text="rambut rontok sama kaya ak dulu, untung ketemu produk ini https://s.shopee.co.id/80ez5wjctg pemakean rutin satu bulan udah kelihatan hasilnya">
                 <div class="card card-item h-100">
                     <div class="card-body d-flex flex-column justify-content-between">
                         <div>
-                            <div class="category-header"><i class="fa-solid fa-tag me-1"></i> rambut rontok</div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> rambut rontok
+                            </div>
                             <div class="content-text mb-3" id="text-0">
                                 rambut rontok sama kaya ak dulu, untung ketemu produk ini https://s.shopee.co.id/80EZ5wjCtg pemakean rutin satu bulan udah kelihatan hasilnya
                             </div>
@@ -133,11 +136,13 @@
             </div>
 
             <!-- Card 2 -->
-            <div class="col-md-6 col-lg-4 item-card" data-category="rambut kering" data-text="ak rutin pakek ini">
+            <div class="col-md-6 col-lg-4 item-card" data-category="rambut kering" data-text="ak rutin pakek ini https://s.shopee.co.id/7pvemkfpkk  hasilnya bagus banget">
                 <div class="card card-item h-100">
                     <div class="card-body d-flex flex-column justify-content-between">
                         <div>
-                            <div class="category-header"><i class="fa-solid fa-tag me-1"></i> rambut kering</div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> rambut kering
+                            </div>
                             <div class="content-text mb-3" id="text-1">
                                 ak rutin pakek ini https://s.shopee.co.id/7pvEmKFPKK  hasilnya bagus banget
                             </div>
@@ -151,7 +156,299 @@
                 </div>
             </div>
 
-            <!-- Tambahkan card kategori lainnya sesuai kebutuhan -->
+            <!-- Card 3 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="ketombe" data-text="ak juga ketombean, cobain pakek ini deh https://s.shopee.co.id/2gdbowuchq pemakian harian cocok banget di ak">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> ketombe
+                            </div>
+                            <div class="content-text mb-3" id="text-2">
+                                ak juga ketombean, cobain pakek ini deh https://s.shopee.co.id/2gDBOWuCHq pemakian harian cocok banget di ak
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-2', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="penumbuh rambut" data-text="cobain ini kak https://s.shopee.co.id/907ewmflc4 cepet banget hasilnya kelihatan">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> penumbuh rambut
+                            </div>
+                            <div class="content-text mb-3" id="text-3">
+                                cobain ini kak https://s.shopee.co.id/907EwmfLc4 cepet banget hasilnya kelihatan
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-3', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="rambut ngembang" data-text="masalah ak dulu juga kaya gitu, coba pakek ini https://s.shopee.co.id/2gd6bswbj0  cocok banget deh, suka banget hasilnya">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> rambut ngembang
+                            </div>
+                            <div class="content-text mb-3" id="text-4">
+                                masalah ak dulu juga kaya gitu, coba pakek ini https://s.shopee.co.id/2gD6bswBj0  cocok banget deh, suka banget hasilnya
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-4', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="catok rambut" data-text="kalau ak pakek ini https://s.shopee.co.id/30pxqqxitd awet dan bagus hasilnya">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> catok rambut
+                            </div>
+                            <div class="content-text mb-3" id="text-5">
+                                kalau ak pakek ini https://s.shopee.co.id/30pxqqXitD awet dan bagus hasilnya
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-5', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="paket skin care wajah" data-text="kalau ak cocok baget pakek ini https://s.shopee.co.id/7pv8ttheeq harganya gak mahal tapi berasa beda baget di kulit ak">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> paket skin care wajah
+                            </div>
+                            <div class="content-text mb-3" id="text-6">
+                                kalau ak cocok baget pakek ini https://s.shopee.co.id/7pv8ttHeeq harganya gak mahal tapi berasa beda baget di kulit ak
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-6', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="bekas luka di kaki" data-text="ak juga pernah kaya gitu, cuma pakek ini aja rutin https://s.shopee.co.id/akctsmnkei nanti bekasnya lama-lama hilang">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> bekas luka di kaki
+                            </div>
+                            <div class="content-text mb-3" id="text-7">
+                                ak juga pernah kaya gitu, cuma pakek ini aja rutin https://s.shopee.co.id/AKcTsmnKeI nanti bekasnya lama-lama hilang
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-7', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="body care" data-text="kalau ak pakek ini kak https://s.shopee.co.id/7afs7fv1bb kulit belang cepet hilang">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> body care
+                            </div>
+                            <div class="content-text mb-3" id="text-8">
+                                kalau ak pakek ini kak https://s.shopee.co.id/7AfS7FV1Bb kulit belang cepet hilang
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-8', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 10 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="suplemen / vitamin kulit cerah" data-text="kalau ak cocok baget pakek ini  https://s.shopee.co.id/1w18uwnyo0 berasa beda baget di kulit ak">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> suplemen / vitamin kulit cerah
+                            </div>
+                            <div class="content-text mb-3" id="text-9">
+                                kalau ak cocok baget pakek ini  https://s.shopee.co.id/1W18UwNYO0 berasa beda baget di kulit ak
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-9', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 11 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="bekas jerawat" data-text="kalau ak pakek ini kak  https://s.shopee.co.id/5fqhsuhx4v berasa beda baget di kulit">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> bekas jerawat
+                            </div>
+                            <div class="content-text mb-3" id="text-10">
+                                kalau ak pakek ini kak  https://s.shopee.co.id/5fqhSuhX4V berasa beda baget di kulit
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-10', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 12 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="mata panda" data-text="kalau ak cocok pakek ini https://s.shopee.co.id/gs724map8 coba cek kak, sapa tau di apotek terdekat ada">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> mata panda
+                            </div>
+                            <div class="content-text mb-3" id="text-11">
+                                kalau ak cocok pakek ini https://s.shopee.co.id/gS724Map8 coba cek kak, sapa tau di apotek terdekat ada
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-11', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 13 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="pori-pori" data-text="itu masalah ak banget kak, untung pakek ini https://s.shopee.co.id/4vekmnkcke  cocok banget di kulit ak, berasa bedanya">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> pori-pori
+                            </div>
+                            <div class="content-text mb-3" id="text-12">
+                                itu masalah ak banget kak, untung pakek ini https://s.shopee.co.id/4VekmNkcke  cocok banget di kulit ak, berasa bedanya
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-12', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 14 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="bekas luka" data-text="ak pakek ini aja rutin https://s.shopee.co.id/4llladkvyd nanti bekasnya lama-lama hilang">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> bekas luka
+                            </div>
+                            <div class="content-text mb-3" id="text-13">
+                                ak pakek ini aja rutin https://s.shopee.co.id/4LLLadkVYD nanti bekasnya lama-lama hilang
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-13', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 15 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="obat tidur" data-text="cobain pakek ini deh https://s.shopee.co.id/gs3nmk1ic ak kalau banyak pikiran, stress pakek itu buat tidaur nyenyak">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> obat tidur
+                            </div>
+                            <div class="content-text mb-3" id="text-14">
+                                cobain pakek ini deh https://s.shopee.co.id/gS3nmk1ic ak kalau banyak pikiran, stress pakek itu buat tidaur nyenyak
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-14', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 16 -->
+            <div class="col-md-6 col-lg-4 item-card" data-category="anak susah makan" data-text="anak ak rutin konsumsi https://s.shopee.co.id/3b9pdwosgt membantu banget buat nafsu makannya">
+                <div class="card card-item h-100">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="category-header">
+                                <i class="fa-solid fa-tag me-1"></i> anak susah makan
+                            </div>
+                            <div class="content-text mb-3" id="text-15">
+                                anak ak rutin konsumsi https://s.shopee.co.id/3B9PDwoSgt membantu banget buat nafsu makannya
+                            </div>
+                        </div>
+                        <div class="d-grid pt-2">
+                            <button class="btn btn-dark btn-copy" onclick="copyToClipboard('text-15', this)">
+                                <i class="fa-regular fa-copy me-1"></i> Copy Text
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         </div>
     </div>
@@ -168,16 +465,18 @@
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
+    <!-- Bootstrap & JS Script -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function copyToClipboard(elementId, btnElement) {
             const textToCopy = document.getElementById(elementId).innerText.trim();
             navigator.clipboard.writeText(textToCopy).then(() => {
+                // Show toast
                 const toastEl = document.getElementById('copyToast');
                 const toast = new bootstrap.Toast(toastEl);
                 toast.show();
 
+                // Button effect
                 const originalHtml = btnElement.innerHTML;
                 btnElement.innerHTML = '<i class="fa-solid fa-check me-1"></i> Tersalin!';
                 btnElement.classList.remove('btn-dark');
@@ -188,10 +487,12 @@
                     btnElement.classList.remove('btn-success');
                     btnElement.classList.add('btn-dark');
                 }, 2000);
+            }).catch(err => {
+                console.error('Gagal menyalin teks: ', err);
             });
         }
 
-        // Live Search
+        // Live Search Filter
         document.getElementById('searchInput').addEventListener('keyup', function() {
             const query = this.value.toLowerCase();
             const items = document.querySelectorAll('.item-card');
